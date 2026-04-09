@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Book Session - Aarohi{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 class="card-header">Book a Session</h2>
+
+  <form method="POST" action="{{ url_for('booking.index') }}" class="booking-form">
+    <div class="form-group">
+      <label for="psychologist_id">Psychologist</label>
+      <select id="psychologist_id" name="psychologist_id" required style="width: 100%; padding: 14px; border: 2px solid var(--lavender); border-radius: 12px;">
+        <option value="">Select...</option>
+        {% for p in psychologists %}
+        <option value="{{ p.id }}">{{ p.display_name or p.email or 'Psychologist #' ~ p.id }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+      <div class="form-group">
+        <label for="time">Time</label>
+        <input type="time" id="time" name="time" required>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Book</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2 class="card-header">Your Bookings</h2>
+  {% if bookings %}
+    {% for b in bookings %}
+    <div class="booking-card">
+      <div>
+        <strong>{{ b.session_datetime.strftime('%b %d, %Y at %H:%M') }}</strong>
+        <span class="status status-{{ b.status }}" style="margin-left: 8px;">{{ b.status }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p style="color: var(--primary-dark); opacity: 0.8;">No bookings yet.</p>
+  {% endif %}
+</div>
+<div class="page-links">
+  <a href="{{ url_for('trauma.dashboard') }}">Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,2 @@
+"""Motivational speaker booking module."""
+

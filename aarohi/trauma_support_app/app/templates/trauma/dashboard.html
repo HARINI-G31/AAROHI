@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Aarohi{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 class="card-header">
+    Dashboard
+    {% if user and user.is_anonymous %}
+    <span class="anonymous-badge">Anonymous</span>
+    {% endif %}
+  </h2>
+
+  <div class="dashboard-nav">
+    <a href="{{ url_for('trauma.submit') }}" class="btn btn-primary">Share New Story</a>
+    <a href="{{ url_for('complaint.file_complaint') }}" class="btn btn-secondary">File Complaint</a>
+    <a href="{{ url_for('booking.index') }}" class="btn btn-secondary">Book Session</a>
+  </div>
+
+  <h3 style="margin: 24px 0 12px; color: var(--primary-dark);">Your Submissions</h3>
+  {% if submissions %}
+    {% for sub in submissions %}
+    <div class="submission-card">
+      <div class="meta">{{ sub.created_at.strftime('%b %d, %Y') }} · <span class="status status-{{ sub.status }}">{{ sub.status }}</span></div>
+      <form method="POST" action="{{ url_for('chat.start_session', trauma_id=sub.id) }}" style="display: inline;">
+        <button type="submit" class="btn btn-secondary" style="margin-top: 8px;">Open Chat</button>
+      </form>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p style="color: var(--primary-dark); opacity: 0.8;">No submissions yet. Share when you're ready.</p>
+  {% endif %}
+
+  <h3 style="margin: 24px 0 12px; color: var(--primary-dark);">Active Chats</h3>
+  {% if chats %}
+    {% for c in chats %}
+    <div class="submission-card">
+      <a href="{{ url_for('chat.room', session_id=c.id) }}" class="btn btn-primary btn-secondary">Open Chat</a>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p style="color: var(--primary-dark); opacity: 0.8;">No active chats yet.</p>
+  {% endif %}
+</div>
+<div class="page-links">
+  <a href="{{ url_for('auth.logout') }}">Log out</a>
+</div>
+{% endblock %}

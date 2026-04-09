@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Login - Aarohi{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+
+  <div class="auth-card card">
+    <h1 class="logo">Aarohi</h1>
+    <p class="subtitle">Trauma support in a safe space</p>
+
+    <!-- Anonymous -->
+    <form method="POST" action="{{ url_for('auth.login') }}">
+      <input type="hidden" name="action" value="anonymous">
+      <button type="submit" class="btn btn-primary btn-block">
+        Continue Anonymously
+      </button>
+    </form>
+
+    <div class="divider"><span>or</span></div>
+
+    <!-- Login -->
+    <form method="POST" action="{{ url_for('auth.login') }}">
+      <input type="hidden" name="action" value="login">
+
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="you@example.com">
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        Log In
+      </button>
+    </form>
+
+    <div class="page-links">
+      <a href="{{ url_for('auth.register') }}">Create account</a>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

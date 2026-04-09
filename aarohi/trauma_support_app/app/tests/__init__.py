@@ -1,0 +1,2 @@
+"""Trauma analysis tests module."""
+
